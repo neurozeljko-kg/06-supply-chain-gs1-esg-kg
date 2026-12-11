@@ -1,0 +1,710 @@
+@prefix : <http://neurozeljko.org/ontologies/supply-chain-esg#> .
+@prefix sc: <http://neurozeljko.org/ontologies/supply-chain-esg#> .
+@prefix un: <https://vocabulary.uncefact.org/> .
+@prefix ghg: <http://ghgprotocol.org/ontology/> .
+@prefix gs1: <https://gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix epcis: <https://ref.gs1.org/epcis/> .
+@prefix schema: <https://schema.org/> .
+@base <http://neurozeljko.org/ontologies/supply-chain-esg> .
+
+<http://neurozeljko.org/ontologies/supply-chain-esg> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#consumedInputBatch
+sc:consumedInputBatch rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf sc:involvedBatch ;
+                      rdfs:domain sc:ManufacturingTransformationEvent ;
+                      rdfs:range sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#directlyAssembledFrom
+sc:directlyAssembledFrom rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf sc:hasUpstreamBatch ;
+                         rdfs:domain sc:TraceableBatchEntity ;
+                         rdfs:range sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#governsProduct
+sc:governsProduct rdf:type owl:ObjectProperty ;
+                  owl:inverseOf sc:hasDigitalProductPassport ;
+                  rdfs:domain sc:DigitalProductPassport ;
+                  rdfs:range sc:FinishedHardwareProduct .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#hasDigitalProductPassport
+sc:hasDigitalProductPassport rdf:type owl:ObjectProperty ;
+                             rdfs:domain sc:FinishedHardwareProduct ;
+                             rdfs:range sc:DigitalProductPassport .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#hasLifecycleState
+sc:hasLifecycleState rdf:type owl:ObjectProperty ;
+                     rdfs:domain sc:TraceableBatchEntity ;
+                     rdfs:range sc:LifecyclePhaseState .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#hasUpstreamBatch
+sc:hasUpstreamBatch rdf:type owl:ObjectProperty ,
+                             owl:TransitiveProperty ;
+                    rdfs:domain sc:TraceableBatchEntity ;
+                    rdfs:range sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#holdsESGCertificate
+sc:holdsESGCertificate rdf:type owl:ObjectProperty ;
+                       rdfs:domain sc:SupplyChainOrganization ;
+                       rdfs:range sc:ESGAuditCertificate .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#involvedBatch
+sc:involvedBatch rdf:type owl:ObjectProperty ;
+                 rdfs:domain sc:SupplyChainEvent ;
+                 rdfs:range sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#operatedByOrganization
+sc:operatedByOrganization rdf:type owl:ObjectProperty ;
+                          rdfs:domain sc:SupplyChainEvent ;
+                          rdfs:range sc:SupplyChainOrganization .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#playsSupplyChainRole
+sc:playsSupplyChainRole rdf:type owl:ObjectProperty ;
+                        rdfs:domain sc:SupplyChainOrganization ;
+                        rdfs:range sc:SupplyChainRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#producedOutputBatch
+sc:producedOutputBatch rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf sc:involvedBatch ;
+                       rdfs:domain sc:ManufacturingTransformationEvent ;
+                       rdfs:range sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#shippedFromLocation
+sc:shippedFromLocation rdf:type owl:ObjectProperty ;
+                       rdfs:domain sc:ShipmentObjectEvent ;
+                       rdfs:range sc:WarehouseLocation .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#shippedToLocation
+sc:shippedToLocation rdf:type owl:ObjectProperty ;
+                     rdfs:domain sc:ShipmentObjectEvent ;
+                     rdfs:range sc:WarehouseLocation .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#storedAtWarehouse
+sc:storedAtWarehouse rdf:type owl:ObjectProperty ;
+                     rdfs:domain sc:WMSInventoryRecord ;
+                     rdfs:range sc:WarehouseLocation .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#suppliedByOrganization
+sc:suppliedByOrganization rdf:type owl:ObjectProperty ;
+                          rdfs:domain sc:TraceableBatchEntity ;
+                          rdfs:range sc:SupplyChainOrganization .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#tracksBatchInventory
+sc:tracksBatchInventory rdf:type owl:ObjectProperty ;
+                        rdfs:domain sc:WMSInventoryRecord ;
+                        rdfs:range sc:TraceableBatchEntity .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#actualDeliveryDate
+sc:actualDeliveryDate rdf:type owl:DatatypeProperty ;
+                      rdfs:domain sc:ShipmentObjectEvent ;
+                      rdfs:range xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#auditCertificateId
+sc:auditCertificateId rdf:type owl:DatatypeProperty ;
+                      rdfs:domain sc:ESGAuditCertificate ;
+                      rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#auditorOrganizationName
+sc:auditorOrganizationName rdf:type owl:DatatypeProperty ;
+                           rdfs:domain sc:ESGAuditCertificate ;
+                           rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#availableStockUnits
+sc:availableStockUnits rdf:type owl:DatatypeProperty ;
+                       rdfs:domain sc:WMSInventoryRecord ;
+                       rdfs:range xsd:integer .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#certificateValidUntil
+sc:certificateValidUntil rdf:type owl:DatatypeProperty ;
+                         rdfs:domain sc:ESGAuditCertificate ;
+                         rdfs:range xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#dppPassportCode
+sc:dppPassportCode rdf:type owl:DatatypeProperty ;
+                   rdfs:domain sc:DigitalProductPassport ;
+                   rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#gs1BatchLotCode
+sc:gs1BatchLotCode rdf:type owl:DatatypeProperty ;
+                   rdfs:domain sc:TraceableBatchEntity ;
+                   rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#gs1GLN
+sc:gs1GLN rdf:type owl:DatatypeProperty ;
+          rdfs:domain sc:WarehouseLocation ;
+          rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#gs1GTIN
+sc:gs1GTIN rdf:type owl:DatatypeProperty ;
+           rdfs:domain sc:TraceableBatchEntity ;
+           rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#gs1SerialNumber
+sc:gs1SerialNumber rdf:type owl:DatatypeProperty ;
+                   rdfs:domain sc:FinishedHardwareProduct ;
+                   rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#lifecyclePhaseName
+sc:lifecyclePhaseName rdf:type owl:DatatypeProperty ;
+                      rdfs:domain sc:LifecyclePhaseState ;
+                      rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#plannedDeliveryDate
+sc:plannedDeliveryDate rdf:type owl:DatatypeProperty ;
+                       rdfs:domain sc:ShipmentObjectEvent ;
+                       rdfs:range xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#safetyStockThreshold
+sc:safetyStockThreshold rdf:type owl:DatatypeProperty ;
+                        rdfs:domain sc:WMSInventoryRecord ;
+                        rdfs:range xsd:integer .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#scope1DirectKgCO2e
+sc:scope1DirectKgCO2e rdf:type owl:DatatypeProperty ;
+                      rdfs:domain sc:TraceableBatchEntity ;
+                      rdfs:range xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#scope2EnergyKgCO2e
+sc:scope2EnergyKgCO2e rdf:type owl:DatatypeProperty ;
+                      rdfs:domain sc:TraceableBatchEntity ;
+                      rdfs:range xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#scope3UpstreamKgCO2e
+sc:scope3UpstreamKgCO2e rdf:type owl:DatatypeProperty ;
+                        rdfs:domain sc:TraceableBatchEntity ;
+                        rdfs:range xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#transactionTimestamp
+sc:transactionTimestamp rdf:type owl:DatatypeProperty ;
+                        rdfs:domain sc:LifecyclePhaseState ;
+                        rdfs:range xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#unitValueEur
+sc:unitValueEur rdf:type owl:DatatypeProperty ;
+                rdfs:domain sc:TraceableBatchEntity ;
+                rdfs:range xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#validStartTime
+sc:validStartTime rdf:type owl:DatatypeProperty ;
+                  rdfs:domain sc:LifecyclePhaseState ;
+                  rdfs:range xsd:dateTime .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#BlockedDPPProduct
+sc:BlockedDPPProduct rdf:type owl:Class ;
+                     rdfs:subClassOf sc:FinishedHardwareProduct .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#DelayedShipmentEvent
+sc:DelayedShipmentEvent rdf:type owl:Class ;
+                        rdfs:subClassOf sc:ShipmentObjectEvent .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#DigitalProductPassport
+sc:DigitalProductPassport rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ESGAuditCertificate
+sc:ESGAuditCertificate rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#FinishedHardwareProduct
+sc:FinishedHardwareProduct rdf:type owl:Class ;
+                           rdfs:subClassOf sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#InventoryBottleneckRecord
+sc:InventoryBottleneckRecord rdf:type owl:Class ;
+                             rdfs:subClassOf sc:WMSInventoryRecord .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#LifecycleIncidentEvent
+sc:LifecycleIncidentEvent rdf:type owl:Class ;
+                          rdfs:subClassOf sc:SupplyChainEvent .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#LifecyclePhaseState
+sc:LifecyclePhaseState rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#LogisticsCarrierRole
+sc:LogisticsCarrierRole rdf:type owl:Class ;
+                        rdfs:subClassOf sc:SupplyChainRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ManufacturingTransformationEvent
+sc:ManufacturingTransformationEvent rdf:type owl:Class ;
+                                    rdfs:subClassOf sc:SupplyChainEvent .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#RawMaterialBatch
+sc:RawMaterialBatch rdf:type owl:Class ;
+                    rdfs:subClassOf sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ShipmentObjectEvent
+sc:ShipmentObjectEvent rdf:type owl:Class ;
+                       rdfs:subClassOf sc:SupplyChainEvent .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#SubAssemblyBatch
+sc:SubAssemblyBatch rdf:type owl:Class ;
+                    rdfs:subClassOf sc:TraceableBatchEntity .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#SupplyChainEvent
+sc:SupplyChainEvent rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#SupplyChainOrganization
+sc:SupplyChainOrganization rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#SupplyChainRole
+sc:SupplyChainRole rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#Tier1OEMSupplierRole
+sc:Tier1OEMSupplierRole rdf:type owl:Class ;
+                        rdfs:subClassOf sc:SupplyChainRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#Tier2ComponentSupplierRole
+sc:Tier2ComponentSupplierRole rdf:type owl:Class ;
+                              rdfs:subClassOf sc:SupplyChainRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#Tier3RawMaterialSupplierRole
+sc:Tier3RawMaterialSupplierRole rdf:type owl:Class ;
+                                rdfs:subClassOf sc:SupplyChainRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#TraceableBatchEntity
+sc:TraceableBatchEntity rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#WMSInventoryRecord
+sc:WMSInventoryRecord rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#WarehouseLocation
+sc:WarehouseLocation rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#BATCH_HBM3E_T2_001
+sc:BATCH_HBM3E_T2_001 rdf:type owl:NamedIndividual ,
+                               sc:SubAssemblyBatch ;
+                      sc:directlyAssembledFrom sc:BATCH_LITHIUM_T3_001 ;
+                      sc:suppliedByOrganization sc:ORG_TIER2_BAVARIA_MICRO ;
+                      sc:gs1BatchLotCode "LOT-HBM3E-2026-11" ;
+                      sc:gs1GTIN "04012345670024" ;
+                      sc:scope1DirectKgCO2e "310.0"^^xsd:double ;
+                      sc:scope2EnergyKgCO2e "240.0"^^xsd:double ;
+                      sc:scope3UpstreamKgCO2e "700.5"^^xsd:double ;
+                      sc:unitValueEur "165000.0"^^xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#BATCH_LITHIUM_T3_001
+sc:BATCH_LITHIUM_T3_001 rdf:type owl:NamedIndividual ,
+                                 sc:RawMaterialBatch ;
+                        sc:suppliedByOrganization sc:ORG_TIER3_NORDIC_METALS ;
+                        sc:gs1BatchLotCode "LOT-LI-2026-Q4-01" ;
+                        sc:gs1GTIN "07350012340019" ;
+                        sc:scope1DirectKgCO2e "420.5"^^xsd:double ;
+                        sc:scope2EnergyKgCO2e "185.0"^^xsd:double ;
+                        sc:scope3UpstreamKgCO2e "95.0"^^xsd:double ;
+                        sc:unitValueEur "48000.0"^^xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#CERT_ESG_TIER2_VALID
+sc:CERT_ESG_TIER2_VALID rdf:type owl:NamedIndividual ,
+                                 sc:ESGAuditCertificate ;
+                        sc:auditCertificateId "ESG-AUD-2026-4412" ;
+                        sc:auditorOrganizationName "TÜV Rheinland" ;
+                        sc:certificateValidUntil "2027-09-30"^^xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#CERT_ESG_TIER3_EXPIRED
+sc:CERT_ESG_TIER3_EXPIRED rdf:type owl:NamedIndividual ,
+                                   sc:ESGAuditCertificate ;
+                          sc:auditCertificateId "ESG-AUD-2024-8841" ;
+                          sc:auditorOrganizationName "DNV Business Assurance" ;
+                          sc:certificateValidUntil "2025-11-30"^^xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#DPP_EU_2026_9901
+sc:DPP_EU_2026_9901 rdf:type owl:NamedIndividual ,
+                             sc:DigitalProductPassport ;
+                    sc:dppPassportCode "DPP-EU-ESPR-2026-9901" .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#EVT_MFG_NODE_001
+sc:EVT_MFG_NODE_001 rdf:type owl:NamedIndividual ,
+                             sc:ManufacturingTransformationEvent ;
+                    sc:consumedInputBatch sc:BATCH_HBM3E_T2_001 ;
+                    sc:operatedByOrganization sc:ORG_TIER1_HELSINKI_AI ;
+                    sc:producedOutputBatch sc:PROD_AI_NODE_001 .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#EVT_SHIP_HBM3E_001
+sc:EVT_SHIP_HBM3E_001 rdf:type owl:NamedIndividual ,
+                               sc:ShipmentObjectEvent ;
+                      sc:involvedBatch sc:BATCH_HBM3E_T2_001 ;
+                      sc:operatedByOrganization sc:ORG_TIER2_BAVARIA_MICRO ;
+                      sc:shippedFromLocation sc:LOC_WAREHOUSE_HAMBURG ;
+                      sc:shippedToLocation sc:LOC_PLANT_HELSINKI ;
+                      sc:actualDeliveryDate "2026-12-09"^^xsd:date ;
+                      sc:plannedDeliveryDate "2026-12-03"^^xsd:date .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#INV_WMS_HBM3E_01
+sc:INV_WMS_HBM3E_01 rdf:type owl:NamedIndividual ,
+                             sc:WMSInventoryRecord ;
+                    sc:storedAtWarehouse sc:LOC_PLANT_HELSINKI ;
+                    sc:tracksBatchInventory sc:BATCH_HBM3E_T2_001 ;
+                    sc:availableStockUnits 12 ;
+                    sc:safetyStockThreshold 50 .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#LOC_PLANT_HELSINKI
+sc:LOC_PLANT_HELSINKI rdf:type owl:NamedIndividual ,
+                               sc:WarehouseLocation ;
+                      sc:gs1GLN "6412345000098" .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#LOC_WAREHOUSE_HAMBURG
+sc:LOC_WAREHOUSE_HAMBURG rdf:type owl:NamedIndividual ,
+                                  sc:WarehouseLocation ;
+                         sc:gs1GLN "4012345000015" .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ORG_TIER1_HELSINKI_AI
+sc:ORG_TIER1_HELSINKI_AI rdf:type owl:NamedIndividual ,
+                                  sc:SupplyChainOrganization ;
+                         sc:holdsESGCertificate sc:CERT_ESG_TIER2_VALID ;
+                         sc:playsSupplyChainRole sc:ROLE_TIER1_OEM .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ORG_TIER2_BAVARIA_MICRO
+sc:ORG_TIER2_BAVARIA_MICRO rdf:type owl:NamedIndividual ,
+                                    sc:SupplyChainOrganization ;
+                           sc:holdsESGCertificate sc:CERT_ESG_TIER2_VALID ;
+                           sc:playsSupplyChainRole sc:ROLE_TIER2_SUPPLIER .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ORG_TIER3_NORDIC_METALS
+sc:ORG_TIER3_NORDIC_METALS rdf:type owl:NamedIndividual ,
+                                    sc:SupplyChainOrganization ;
+                           sc:holdsESGCertificate sc:CERT_ESG_TIER3_EXPIRED ;
+                           sc:playsSupplyChainRole sc:ROLE_TIER3_SUPPLIER .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#PROD_AI_NODE_001
+sc:PROD_AI_NODE_001 rdf:type owl:NamedIndividual ,
+                             sc:FinishedHardwareProduct ;
+                    sc:directlyAssembledFrom sc:BATCH_HBM3E_T2_001 ;
+                    sc:hasDigitalProductPassport sc:DPP_EU_2026_9901 ;
+                    sc:hasLifecycleState sc:STATE_EAVT_01_ORDER ,
+                                         sc:STATE_EAVT_02_INCIDENT ;
+                    sc:suppliedByOrganization sc:ORG_TIER1_HELSINKI_AI ;
+                    sc:gs1BatchLotCode "LOT-NODE-2026-12" ;
+                    sc:gs1GTIN "06412345009901" ;
+                    sc:gs1SerialNumber "SGTIN-GB200-2026-0001" ;
+                    sc:scope1DirectKgCO2e "190.0"^^xsd:double ;
+                    sc:scope2EnergyKgCO2e "145.0"^^xsd:double ;
+                    sc:scope3UpstreamKgCO2e "1250.5"^^xsd:double ;
+                    sc:unitValueEur "420000.0"^^xsd:double .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ROLE_TIER1_OEM
+sc:ROLE_TIER1_OEM rdf:type owl:NamedIndividual ,
+                           sc:Tier1OEMSupplierRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ROLE_TIER2_SUPPLIER
+sc:ROLE_TIER2_SUPPLIER rdf:type owl:NamedIndividual ,
+                                sc:Tier2ComponentSupplierRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#ROLE_TIER3_SUPPLIER
+sc:ROLE_TIER3_SUPPLIER rdf:type owl:NamedIndividual ,
+                                sc:Tier3RawMaterialSupplierRole .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#STATE_EAVT_01_ORDER
+sc:STATE_EAVT_01_ORDER rdf:type owl:NamedIndividual ,
+                                sc:LifecyclePhaseState ;
+                       sc:lifecyclePhaseName "Order" ;
+                       sc:transactionTimestamp "2026-11-15T09:02:14Z"^^xsd:dateTime ;
+                       sc:validStartTime "2026-11-15T09:00:00Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/supply-chain-esg#STATE_EAVT_02_INCIDENT
+sc:STATE_EAVT_02_INCIDENT rdf:type owl:NamedIndividual ,
+                                   sc:LifecyclePhaseState ;
+                          sc:lifecyclePhaseName "Incident - Delayed Sub-Assembly & Expired Tier 3 ESG Cert" ;
+                          sc:transactionTimestamp "2026-12-11T15:55:00Z"^^xsd:dateTime ;
+                          sc:validStartTime "2026-12-09T14:30:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( sc:DigitalProductPassport
+                sc:ESGAuditCertificate
+                sc:LifecyclePhaseState
+                sc:SupplyChainEvent
+                sc:SupplyChainOrganization
+                sc:SupplyChainRole
+                sc:TraceableBatchEntity
+                sc:WMSInventoryRecord
+                sc:WarehouseLocation
+              )
+] .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+<prod> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<batch> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<org> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<cert> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<exp> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<e> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<plan> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<actual> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<inv> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<avail> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<min> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_03_BlockedDPP_ExpiredCert" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:FinishedHardwareProduct ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <prod>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:hasUpstreamBatch ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <prod> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <batch>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:suppliedByOrganization ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <batch> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <org>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:holdsESGCertificate ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <org> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <cert>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:certificateValidUntil ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <cert> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <exp>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#builtin> <http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl#before> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
+                                                                                                                                                           rdf:first <exp> ;
+                                                                                                                                                           rdf:rest [ rdf:type rdf:List ;
+                                                                                                                                                                      rdf:first "2026-12-11"^^xsd:date ;
+                                                                                                                                                                      rdf:rest rdf:nil
+                                                                                                                                                                    ]
+                                                                                                                                                         ]
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:BlockedDPPProduct ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <prod>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_01_DelayedShipment" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:ShipmentObjectEvent ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <e>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:plannedDeliveryDate ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <e> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <plan>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:actualDeliveryDate ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <e> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <actual>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#builtin> <http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl#after> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#arguments> ( <actual>
+                                                                                                                                     <plan>
+                                                                                                                                   )
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:DelayedShipmentEvent ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <e>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_02_InventoryBottleneck" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:WMSInventoryRecord ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <inv>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:availableStockUnits ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <inv> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <avail>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> sc:safetyStockThreshold ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <inv> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <min>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#arguments> ( <min>
+                                                                                                                                     <avail>
+                                                                                                                                   )
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sc:InventoryBottleneckRecord ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <inv>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
